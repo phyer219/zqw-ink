@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogindexpage{% endblock %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+
+
+    {# {% for post in page.get_children %} #}
+    <div class="blog-list">
+    {% for post in blogpages %}
+        {% with post=post.specific %}
+            <h2 class="blog-title">
+                {{ post.date|date:"Y.n.j" }}
+                <a href="{% pageurl post %}">
+                    {{ post.title }}</a>
+            </h2>
+        {% endwith %}
+    {% endfor %}
+    </div>
+
+{% endblock %}

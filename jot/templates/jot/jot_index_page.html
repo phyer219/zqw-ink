@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-jotindexpage{% endblock %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+
+
+    <div class="jot-list">
+    {% for jot in jotpages %}
+        {% with jot=jot.specific %}
+        <div class="jot-container">
+            <div class="jot-body">
+                <p>{{ jot.date|date:"Y.n.j.l" }}
+                <p>{{ jot.time|time:"H:i" }}</p>
+                    {% with tags=jot.tags.all %}
+                        {% if tags %}
+                            {% for tag in tags %}
+                                <a href="{% slugurl 'tags' %}?tag={{ tag }}">
+                                    #{{ tag }}</a>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                </p>
+                <p>{{ jot.body }}</p>
+            </div>
+            <div class="jot-images">
+               {% for item in jot.gallery_images.all %}
+                <div class="jot-image">
+                    <a href="{{ item.image.file.url }}" target="_blank">
+                        {% image item.image fill-100x100 %}
+                    </a>{{ item.image.url }}
+                    {# <p>{{ item.caption }}</p> #}
+                </div>
+                {% endfor %}
+            </div>
+
+        {% endwith %}
+        </div>
+    {% endfor %}
+    </div>
+
+{% endblock %}
