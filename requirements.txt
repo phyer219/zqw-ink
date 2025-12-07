@@ -3,3 +3,4 @@ wagtail>=7.0,<7.1
 markdown>=3.5
 markdown-math-escape
 beautifulsoup4
+gunicorn==20.0.4
