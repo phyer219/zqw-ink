@@ -1,0 +1,31 @@
+services:
+  web:
+    image: zqw-ink:latest
+    container_name: zqw-ink-app
+    environment:
+      DJANGO_SETTINGS_MODULE: zqw_ink.settings.production
+      SECRET_KEY: "CHANGE-ME"
+      ALLOWED_HOSTS: "34.28.173.36"
+    volumes:
+      - ./data:/data
+      - static_volume:/app/static
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:stable
+    container_name: zqw-ink-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - static_volume:/srv/static:ro
+      - ./data/media:/srv/media:ro
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  static_volume:

@@ -76,3 +76,6 @@ docker run -p 80:8000 \
   -e ALLOWED_HOSTS="your.domain"\
   zqw-ink:latest
 ```
+
+### docker-compose
+
