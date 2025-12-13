@@ -6,6 +6,7 @@ services:
       DJANGO_SETTINGS_MODULE: zqw_ink.settings.production
       SECRET_KEY: "CHANGE-ME"
       ALLOWED_HOSTS: "34.28.173.36"
+      TIME_ZONE: "Asia/Tokyo"
     volumes:
       - ./data:/data
       - static_volume:/app/static
