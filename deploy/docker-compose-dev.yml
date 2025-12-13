@@ -1,0 +1,11 @@
+services:
+  web:
+    image: zqw-ink:latest
+    container_name: zqw-ink-app
+    environment:
+      DJANGO_SETTINGS_MODULE: zqw_ink.settings.dev
+    volumes:
+      - ./data:/data
+    ports:
+      - "80:8000"
+    restart: unless-stopped

@@ -5,8 +5,9 @@ services:
     environment:
       DJANGO_SETTINGS_MODULE: zqw_ink.settings.production
       SECRET_KEY: "CHANGE-ME"
-      ALLOWED_HOSTS: "34.28.173.36"
+      ALLOWED_HOSTS: "your.domain.or.ip"
       TIME_ZONE: "Asia/Tokyo"
+      CSRF_TRUSTED_ORIGINS: "https://your.domain.or.ip"
     volumes:
       - ./data:/data
       - static_volume:/app/static
@@ -21,8 +22,8 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx_data/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx_data/certs:/etc/nginx/certs:ro
       - static_volume:/srv/static:ro
       - ./data/media:/srv/media:ro
     depends_on:

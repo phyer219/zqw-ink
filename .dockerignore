@@ -1,3 +1,7 @@
+# Site data
+/data/
+/deploy/
+
 # Django project
 /media/
 /static/
