@@ -44,8 +44,5 @@ COPY --chown=wagtail:wagtail . .
 
 RUN chmod +x /app/docker_entrypoint.sh
 
-# Use user "wagtail" to run the build commands below and the server itself.
-USER wagtail
-
 # Entrypoint script handles gcsfuse mounting and Gunicorn startup
 ENTRYPOINT ["/app/docker_entrypoint.sh"]
