@@ -1,8 +1,13 @@
 # Deploy with docker-compose
 
-## Local test running at <http://localhost:8080>
+## Local test running at <http://localhost:8000>
 
 Use [docker-compose-dev.yml](./docker-compose-dev.yml).
+(TODO: assuming with database)
+
+```shell
+docker compose -f docker-compose-dev.yml up
+```
 
 ## Production running
 
@@ -19,6 +24,7 @@ CSRF_TRUSTED_ORIGINS: "https://i.zqw.ink"
 ### Set environment variable `SECRET_KEY`
 
 First generate a key:
+
 ```bash
 python - <<'PY'
 import secrets, string
@@ -27,7 +33,7 @@ print(''.join(secrets.choice(alphabet) for _ in range(64)))
 PY
 ```
 
-for example `%(zKl8oKMl*qlqe7JDWb9DXIjA_NB-r360kd1PoVhovK7q)dpU#DDsTgS%tkS!ON`
+For example: `%(zKl8oKMl*qlqe7JDWb9DXIjA_NB-r360kd1PoVhovK7q)dpU#DDsTgS%tkS!ON`.
 
 ### Set SSL
 
